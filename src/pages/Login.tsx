@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,8 +16,9 @@ export function Login() {
   const [isSignUp, setIsSignUp] = useState(false);
   const [isResetPassword, setIsResetPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const { signIn, signUp, resetPassword } = useAuth();
+  const { signIn, signUp, generateAndSendResetCode } = useAuth();
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   const resetForm = () => {
     setEmail('');
@@ -47,13 +49,12 @@ export function Login() {
 
     try {
       if (isResetPassword) {
-        await resetPassword(email);
+        await generateAndSendResetCode(email);
         toast({
           title: 'Email enviado!',
-          description: 'Verifique sua caixa de entrada para redefinir sua senha.',
+          description: 'Verifique sua caixa de entrada para o código de 4 dígitos.',
         });
-        setIsResetPassword(false);
-        resetForm();
+        navigate('/reset-password-code');
       } else if (isSignUp) {
         if (password !== confirmPassword) {
           toast({

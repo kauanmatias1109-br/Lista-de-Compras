@@ -10,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useState } from 'react';
 
 interface ItemListProps {
@@ -34,6 +35,31 @@ const priorityLabels = {
 export function ItemList({ items, onTogglePurchased, onEdit, onDelete }: ItemListProps) {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<string | null>(null);
+  const [pendingSort, setPendingSort] = useState<'priorityDesc' | 'priorityAsc' | 'alphabetical' | 'category' | 'date'>('priorityDesc');
+  const [purchasedSort, setPurchasedSort] = useState<'priorityDesc' | 'priorityAsc' | 'alphabetical' | 'category' | 'date'>('priorityDesc');
+
+  const sortItems = (
+    itemsToSort: ShoppingItem[],
+    sortOption: 'priorityDesc' | 'priorityAsc' | 'alphabetical' | 'category' | 'date'
+  ) => {
+    const sorted = [...itemsToSort];
+    const priorityOrder = { alta: 3, média: 2, baixa: 1 } as const;
+
+    switch (sortOption) {
+      case 'priorityDesc':
+        return sorted.sort((a, b) => priorityOrder[b.priority] - priorityOrder[a.priority]);
+      case 'priorityAsc':
+        return sorted.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
+      case 'alphabetical':
+        return sorted.sort((a, b) => a.name.localeCompare(b.name, 'pt', { sensitivity: 'base' }));
+      case 'category':
+        return sorted.sort((a, b) => a.category.localeCompare(b.category, 'pt', { sensitivity: 'base' }));
+      case 'date':
+        return sorted.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+      default:
+        return sorted;
+    }
+  };
 
   const handleDeleteClick = (id: string) => {
     setItemToDelete(id);
@@ -50,6 +76,8 @@ export function ItemList({ items, onTogglePurchased, onEdit, onDelete }: ItemLis
 
   const pendingItems = items.filter((item) => !item.purchased);
   const purchasedItems = items.filter((item) => item.purchased);
+  const sortedPendingItems = sortItems(pendingItems, pendingSort);
+  const sortedPurchasedItems = sortItems(purchasedItems, purchasedSort);
 
   const renderItem = (item: ShoppingItem) => (
     <div
@@ -107,19 +135,49 @@ export function ItemList({ items, onTogglePurchased, onEdit, onDelete }: ItemLis
       <div className="space-y-6">
         {pendingItems.length > 0 && (
           <div>
-            <h3 className="text-lg font-semibold mb-3 text-gray-900">
-              Pendentes ({pendingItems.length})
-            </h3>
-            <div className="space-y-2">{pendingItems.map(renderItem)}</div>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+              <h3 className="text-lg font-semibold text-gray-900">Pendentes ({pendingItems.length})</h3>
+              <div className="flex items-center gap-2 text-sm text-gray-500">
+                <span>Ordenar por:</span>
+                <Select value={pendingSort} onValueChange={setPendingSort}>
+                  <SelectTrigger className="min-w-[170px]">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="priorityDesc">Prioridade</SelectItem>
+                    <SelectItem value="priorityAsc">Prioridade inversa</SelectItem>
+                    <SelectItem value="alphabetical">Ordem alfabética</SelectItem>
+                    <SelectItem value="category">Categoria</SelectItem>
+                    <SelectItem value="date">Data adicionada</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <div className="space-y-2">{sortedPendingItems.map(renderItem)}</div>
           </div>
         )}
 
         {purchasedItems.length > 0 && (
           <div>
-            <h3 className="text-lg font-semibold mb-3 text-gray-900">
-              Comprados ({purchasedItems.length})
-            </h3>
-            <div className="space-y-2">{purchasedItems.map(renderItem)}</div>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+              <h3 className="text-lg font-semibold text-gray-900">Comprados ({purchasedItems.length})</h3>
+              <div className="flex items-center gap-2 text-sm text-gray-500">
+                <span>Ordenar por:</span>
+                <Select value={purchasedSort} onValueChange={setPurchasedSort}>
+                  <SelectTrigger className="min-w-[170px]">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="priorityDesc">Prioridade</SelectItem>
+                    <SelectItem value="priorityAsc">Prioridade inversa</SelectItem>
+                    <SelectItem value="alphabetical">Ordem alfabética</SelectItem>
+                    <SelectItem value="category">Categoria</SelectItem>
+                    <SelectItem value="date">Data adicionada</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <div className="space-y-2">{sortedPurchasedItems.map(renderItem)}</div>
           </div>
         )}
       </div>

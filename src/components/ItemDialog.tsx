@@ -31,27 +31,27 @@ const categories = [
   'Higiene',
   'Limpeza',
   'Padaria',
-  'Açougue',
-  'Hortifruti',
-  'Congelados',
+  'Petshop',
+  'Brinquedos',
+  'Eletronicos',
   'Outros',
 ];
 
 export function ItemDialog({ open, onOpenChange, item, onSave }: ItemDialogProps) {
   const [name, setName] = useState('');
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState('1');
   const [category, setCategory] = useState('Alimentos');
   const [priority, setPriority] = useState<'baixa' | 'média' | 'alta'>('média');
 
   useEffect(() => {
     if (item) {
       setName(item.name);
-      setQuantity(item.quantity);
+      setQuantity(String(item.quantity));
       setCategory(item.category);
       setPriority(item.priority);
     } else {
       setName('');
-      setQuantity(1);
+      setQuantity('1');
       setCategory('Alimentos');
       setPriority('média');
     }
@@ -59,9 +59,13 @@ export function ItemDialog({ open, onOpenChange, item, onSave }: ItemDialogProps
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    const parsedQuantity = parseInt(quantity, 10);
+    const normalizedQuantity = Number.isNaN(parsedQuantity) || parsedQuantity < 1 ? 1 : parsedQuantity;
+
     onSave({
       name,
-      quantity,
+      quantity: normalizedQuantity,
       category,
       priority,
       purchased: item?.purchased || false,
@@ -95,8 +99,14 @@ export function ItemDialog({ open, onOpenChange, item, onSave }: ItemDialogProps
               id="quantity"
               type="number"
               min="1"
+              step="1"
               value={quantity}
-              onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
+              onChange={(e) => setQuantity(e.target.value)}
+              onBlur={() => {
+                if (!quantity || Number(quantity) < 1) {
+                  setQuantity('1');
+                }
+              }}
               required
             />
           </div>

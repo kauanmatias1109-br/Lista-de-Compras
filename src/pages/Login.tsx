@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -24,6 +24,10 @@ export function Login() {
     setPassword('');
     setConfirmPassword('');
   };
+
+  useEffect(() => {
+    resetForm();
+  }, []);
 
   const handleToggleSignUp = () => {
     setIsSignUp((value) => !value);
@@ -110,12 +114,14 @@ export function Login() {
               : 'Faça login para gerenciar suas compras'}
           </CardDescription>
         </CardHeader>
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} autoComplete="off">
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
                 id="email"
+                name="email"
+                autoComplete="off"
                 type="email"
                 placeholder="seu@email.com"
                 value={email}
@@ -144,6 +150,8 @@ export function Login() {
                   <Label htmlFor="password">Senha</Label>
                   <Input
                     id="password"
+                    name="password"
+                    autoComplete="new-password"
                     type="password"
                     placeholder="••••••••"
                     value={password}

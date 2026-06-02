@@ -112,6 +112,29 @@ export function Dashboard() {
     }
   };
 
+  const [profileOpen, setProfileOpen] = useState(false);
+
+  const profileName =
+    user?.user_metadata?.name ||
+    user?.user_metadata?.full_name ||
+    user?.email?.split('@')[0] ||
+    'Usuário';
+
+  const profileCreatedAt = user?.created_at
+    ? new Date(user.created_at).toLocaleDateString('pt-BR', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric',
+      })
+    : 'Desconhecido';
+
+  const profileInitials = profileName
+    .split(' ')
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+
   const handleDeleteItem = async (id: string) => {
     try {
       const { error } = await supabase.from('shopping_items').delete().eq('id', id);
@@ -144,14 +167,62 @@ export function Dashboard() {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
       <header className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex items-start justify-between gap-4">
             <div className="flex items-center space-x-3">
               <div className="bg-blue-600 p-2 rounded-lg">
                 <ShoppingCart className="h-6 w-6 text-white" />
               </div>
-              <div>
-                <h1 className="text-2xl font-bold text-gray-900">Lista de Compras</h1>
-                <p className="text-sm text-gray-500">{user?.email}</p>
+              <div className="relative">
+                <div className="flex items-center gap-3">
+                  <div>
+                    <h1 className="text-2xl font-bold text-gray-900">Lista de Compras</h1>
+                    <p className="text-sm text-gray-500">{user?.email}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setProfileOpen((value) => !value)}
+                    className="h-11 w-11 rounded-full bg-slate-100 text-slate-700 border border-slate-200 shadow-sm hover:bg-slate-200"
+                    aria-label="Abrir perfil do usuário"
+                  >
+                    {profileInitials}
+                  </button>
+                </div>
+
+                {profileOpen && (
+                  <div className="absolute left-0 top-full mt-3 w-80 rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl">
+                    <div className="mb-4 flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium text-slate-500">Perfil</p>
+                        <h2 className="text-xl font-semibold text-slate-900">{profileName}</h2>
+                      </div>
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-white text-lg font-semibold">
+                        {profileInitials}
+                      </div>
+                    </div>
+                    <div className="space-y-3 text-sm text-slate-700">
+                      <div>
+                        <p className="text-slate-500">Email</p>
+                        <p>{user?.email}</p>
+                      </div>
+                      <div>
+                        <p className="text-slate-500">Conta criada</p>
+                        <p>{profileCreatedAt}</p>
+                      </div>
+                      <div>
+                        <p className="text-slate-500">Total de itens</p>
+                        <p>{items.length}</p>
+                      </div>
+                      <div>
+                        <p className="text-slate-500">Pendentes</p>
+                        <p>{pendingItems.length}</p>
+                      </div>
+                      <div>
+                        <p className="text-slate-500">Comprados</p>
+                        <p>{purchasedItems.length}</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
             <Button variant="outline" onClick={handleLogout}>

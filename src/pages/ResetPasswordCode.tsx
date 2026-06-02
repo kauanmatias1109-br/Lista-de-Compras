@@ -113,11 +113,11 @@ export function ResetPasswordCode() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-[radial-gradient(circle_at_top_left,_rgba(124,58,246,0.18),_transparent_30%),linear-gradient(180deg,#02040c_0%,#120628_100%)] p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center mb-4">
-            <div className="bg-blue-600 p-3 rounded-full">
+            <div className="bg-violet-600 p-3 rounded-full shadow-lg shadow-violet-500/20">
               <ShoppingCart className="h-8 w-8 text-white" />
             </div>
           </div>
@@ -128,7 +128,7 @@ export function ResetPasswordCode() {
         </CardHeader>
         <CardContent className="space-y-6">
           {error && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+            <div className="p-3 bg-red-950/90 border border-red-700 rounded-2xl text-red-200 text-sm">
               {error}
             </div>
           )}
@@ -146,17 +146,17 @@ export function ResetPasswordCode() {
                 value={digit}
                 onChange={(e) => handleInputChange(index, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(index, e)}
-                className="w-16 h-16 text-center text-2xl font-bold text-blue-600 border-2"
+                className="w-16 h-16 text-center text-2xl font-bold text-violet-300 border-2 border-slate-700 bg-slate-900"
                 placeholder="0"
               />
             ))}
           </div>
 
           <div className="text-center">
-            <p className="text-sm text-gray-600">Não recebeu o código?</p>
+            <p className="text-sm text-slate-400">Não recebeu o código?</p>
             <Button
               variant="link"
-              className="p-0 h-auto text-blue-600"
+              className="p-0 h-auto text-violet-300 hover:text-violet-100"
               onClick={handleResendCode}
               disabled={loading}
             >

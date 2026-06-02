@@ -96,11 +96,11 @@ export function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-[radial-gradient(circle_at_top_left,_rgba(124,58,246,0.18),_transparent_30%),linear-gradient(180deg,#02040c_0%,#120628_100%)] p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center mb-4">
-            <div className="bg-blue-600 p-3 rounded-full">
+            <div className="bg-violet-600 p-3 rounded-full shadow-lg shadow-violet-500/20">
               <ShoppingCart className="h-8 w-8 text-white" />
             </div>
           </div>
@@ -187,7 +187,7 @@ export function Login() {
                 <button
                   type="button"
                   onClick={handleToggleSignUp}
-                  className="text-blue-600 hover:underline"
+                  className="text-violet-300 hover:text-violet-100 hover:underline"
                 >
                   {isSignUp ? 'Já tem uma conta? Faça login' : 'Não tem conta? Cadastre-se'}
                 </button>
@@ -195,7 +195,7 @@ export function Login() {
               <button
                 type="button"
                 onClick={handleToggleResetPassword}
-                className="text-blue-600 hover:underline"
+                className="text-violet-300 hover:text-violet-100 hover:underline"
               >
                 {isResetPassword ? 'Voltar ao login' : 'Esqueceu sua senha?'}
               </button>

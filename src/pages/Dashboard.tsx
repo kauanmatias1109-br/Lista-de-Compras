@@ -114,11 +114,12 @@ export function Dashboard() {
 
   const [profileOpen, setProfileOpen] = useState(false);
 
-  const profileName =
+  const profileName: string = String(
     user?.user_metadata?.name ||
-    user?.user_metadata?.full_name ||
-    user?.email?.split('@')[0] ||
-    'Usuário';
+      user?.user_metadata?.full_name ||
+      user?.email?.split('@')[0] ||
+      'Usuário'
+  );
 
   const profileCreatedAt = user?.created_at
     ? new Date(user.created_at).toLocaleDateString('pt-BR', {
@@ -128,12 +129,12 @@ export function Dashboard() {
       })
     : 'Desconhecido';
 
-  const profileInitials = profileName
-    .split(' ')
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase();
+  const profileInitials =
+    String(profileName)
+      .match(/\b\w/g)
+      ?.slice(0, 2)
+      .join('')
+      .toUpperCase() || 'US';
 
   const handleDeleteItem = async (id: string) => {
     try {
@@ -164,24 +165,24 @@ export function Dashboard() {
   const purchasedItems = items.filter((item) => item.purchased);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-      <header className="bg-white shadow-sm border-b">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(124,58,246,0.20),_transparent_35%),linear-gradient(180deg,#02040c_0%,#120628_100%)] text-slate-100">
+      <header className="bg-slate-950/95 border-b border-slate-800 shadow-lg shadow-violet-500/10 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center space-x-3">
-              <div className="bg-blue-600 p-2 rounded-lg">
+              <div className="bg-violet-600 p-2 rounded-lg shadow-lg shadow-violet-500/20">
                 <ShoppingCart className="h-6 w-6 text-white" />
               </div>
               <div className="relative">
                 <div className="flex items-center gap-3">
                   <div>
-                    <h1 className="text-2xl font-bold text-gray-900">Lista de Compras</h1>
-                    <p className="text-sm text-gray-500">{user?.email}</p>
+                    <h1 className="text-2xl font-bold text-white">Lista de Compras</h1>
+                    <p className="text-sm text-slate-400">{user?.email}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setProfileOpen((value) => !value)}
-                    className="h-11 w-11 rounded-full bg-slate-100 text-slate-700 border border-slate-200 shadow-sm hover:bg-slate-200"
+                    className="h-11 w-11 rounded-full bg-slate-800 text-slate-100 border border-slate-700 shadow-sm hover:bg-slate-700"
                     aria-label="Abrir perfil do usuário"
                   >
                     {profileInitials}
@@ -189,17 +190,17 @@ export function Dashboard() {
                 </div>
 
                 {profileOpen && (
-                  <div className="absolute left-0 top-full mt-3 w-80 rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl">
+                  <div className="absolute left-0 top-full mt-3 w-80 rounded-3xl border border-slate-800 bg-slate-950 p-5 shadow-2xl shadow-violet-500/20">
                     <div className="mb-4 flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium text-slate-500">Perfil</p>
                         <h2 className="text-xl font-semibold text-slate-900">{profileName}</h2>
                       </div>
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-white text-lg font-semibold">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-violet-600 text-white text-lg font-semibold shadow-lg shadow-violet-500/20">
                         {profileInitials}
                       </div>
                     </div>
-                    <div className="space-y-3 text-sm text-slate-700">
+                    <div className="space-y-3 text-sm text-slate-300">
                       <div>
                         <p className="text-slate-500">Email</p>
                         <p>{user?.email}</p>
@@ -289,9 +290,9 @@ export function Dashboard() {
           </CardHeader>
           <CardContent>
             {loading ? (
-              <div className="text-center py-8 text-gray-500">Carregando...</div>
+              <div className="text-center py-8 text-slate-400">Carregando...</div>
             ) : items.length === 0 ? (
-              <div className="text-center py-8 text-gray-500">
+              <div className="text-center py-8 text-slate-400">
                 <ShoppingCart className="h-12 w-12 mx-auto mb-4 text-gray-400" />
                 <p className="text-lg font-medium">Nenhum item na lista</p>
                 <p className="text-sm">Adicione seu primeiro item para começar!</p>

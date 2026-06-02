@@ -104,19 +104,19 @@ export function ResetPassword() {
 
   if (validating) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+      <div className="min-h-screen flex items-center justify-center bg-[radial-gradient(circle_at_top_left,_rgba(124,58,246,0.18),_transparent_30%),linear-gradient(180deg,#02040c_0%,#120628_100%)] p-4">
         <Card className="w-full max-w-md">
           <CardHeader className="space-y-1 text-center">
             <div className="flex justify-center mb-4">
-              <div className="bg-blue-600 p-3 rounded-full">
+              <div className="bg-violet-600 p-3 rounded-full shadow-lg shadow-violet-500/20">
                 <ShoppingCart className="h-8 w-8 text-white" />
               </div>
             </div>
             <CardTitle className="text-2xl font-bold">Validando Link</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="text-gray-600 text-sm">Aguarde um momento...</p>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-violet-500 mx-auto"></div>
+            <p className="text-slate-400 text-sm">Aguarde um momento...</p>
           </CardContent>
         </Card>
       </div>
@@ -125,18 +125,18 @@ export function ResetPassword() {
 
   if (error && !password) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+      <div className="min-h-screen flex items-center justify-center bg-[radial-gradient(circle_at_top_left,_rgba(124,58,246,0.18),_transparent_30%),linear-gradient(180deg,#02040c_0%,#120628_100%)] p-4">
         <Card className="w-full max-w-md">
           <CardHeader className="space-y-1 text-center">
             <div className="flex justify-center mb-4">
-              <div className="bg-blue-600 p-3 rounded-full">
+              <div className="bg-violet-600 p-3 rounded-full shadow-lg shadow-violet-500/20">
                 <ShoppingCart className="h-8 w-8 text-white" />
               </div>
             </div>
             <CardTitle className="text-2xl font-bold">Erro na Redefinição</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+            <div className="p-4 bg-red-950/90 border border-red-700 rounded-2xl text-red-200 text-sm">
               {error}
             </div>
           </CardContent>
@@ -156,11 +156,11 @@ export function ResetPassword() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-[radial-gradient(circle_at_top_left,_rgba(124,58,246,0.18),_transparent_30%),linear-gradient(180deg,#02040c_0%,#120628_100%)] p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center mb-4">
-            <div className="bg-blue-600 p-3 rounded-full">
+            <div className="bg-violet-600 p-3 rounded-full shadow-lg shadow-violet-500/20">
               <ShoppingCart className="h-8 w-8 text-white" />
             </div>
           </div>
@@ -170,7 +170,7 @@ export function ResetPassword() {
         <form onSubmit={handleSubmit}>
           <CardContent className="space-y-4">
             {error && (
-              <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+              <div className="p-3 bg-red-950/90 border border-red-700 rounded-2xl text-red-200 text-sm">
                 {error}
               </div>
             )}

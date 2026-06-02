@@ -83,7 +83,7 @@ export function ItemList({ items, onTogglePurchased, onEdit, onDelete }: ItemLis
     <div
       key={item.id}
       className={`flex items-center space-x-4 p-4 rounded-lg border ${
-        item.purchased ? 'bg-gray-50 border-gray-200' : 'bg-white border-gray-200'
+        item.purchased ? 'bg-slate-900 border-slate-800' : 'bg-slate-900 border-slate-800'
       }`}
     >
       <Checkbox
@@ -94,8 +94,8 @@ export function ItemList({ items, onTogglePurchased, onEdit, onDelete }: ItemLis
       <div className="flex-1 min-w-0">
         <div className="flex items-center space-x-2">
           <h3
-            className={`font-medium text-gray-900 ${
-              item.purchased ? 'line-through text-gray-500' : ''
+            className={`font-medium text-slate-100 ${
+              item.purchased ? 'line-through text-slate-500' : ''
             }`}
           >
             {item.name}
@@ -109,9 +109,9 @@ export function ItemList({ items, onTogglePurchased, onEdit, onDelete }: ItemLis
           </span>
         </div>
         <div className="flex items-center space-x-3 mt-1">
-          <p className="text-sm text-gray-500">Qtd: {item.quantity}</p>
-          <span className="text-gray-300">•</span>
-          <p className="text-sm text-gray-500">{item.category}</p>
+          <p className="text-sm text-slate-400">Qtd: {item.quantity}</p>
+          <span className="text-slate-500">•</span>
+          <p className="text-sm text-slate-400">{item.category}</p>
         </div>
       </div>
       <div className="flex items-center space-x-2">
@@ -136,8 +136,8 @@ export function ItemList({ items, onTogglePurchased, onEdit, onDelete }: ItemLis
         {pendingItems.length > 0 && (
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
-              <h3 className="text-lg font-semibold text-gray-900">Pendentes ({pendingItems.length})</h3>
-              <div className="flex items-center gap-2 text-sm text-gray-500">
+              <h3 className="text-lg font-semibold text-slate-100">Pendentes ({pendingItems.length})</h3>
+              <div className="flex items-center gap-2 text-sm text-slate-400">
                 <span>Ordenar por:</span>
                 <Select value={pendingSort} onValueChange={setPendingSort}>
                   <SelectTrigger className="min-w-[170px]">
@@ -160,8 +160,8 @@ export function ItemList({ items, onTogglePurchased, onEdit, onDelete }: ItemLis
         {purchasedItems.length > 0 && (
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
-              <h3 className="text-lg font-semibold text-gray-900">Comprados ({purchasedItems.length})</h3>
-              <div className="flex items-center gap-2 text-sm text-gray-500">
+              <h3 className="text-lg font-semibold text-slate-100">Comprados ({purchasedItems.length})</h3>
+              <div className="flex items-center gap-2 text-sm text-slate-400">
                 <span>Ordenar por:</span>
                 <Select value={purchasedSort} onValueChange={setPurchasedSort}>
                   <SelectTrigger className="min-w-[170px]">

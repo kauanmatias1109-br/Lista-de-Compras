@@ -59,11 +59,11 @@ export function SetNewPassword() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-[radial-gradient(circle_at_top_left,_rgba(124,58,246,0.18),_transparent_30%),linear-gradient(180deg,#02040c_0%,#120628_100%)] p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center mb-4">
-            <div className="bg-blue-600 p-3 rounded-full">
+            <div className="bg-violet-600 p-3 rounded-full shadow-lg shadow-violet-500/20">
               <ShoppingCart className="h-8 w-8 text-white" />
             </div>
           </div>
@@ -73,7 +73,7 @@ export function SetNewPassword() {
         <form onSubmit={handleSubmit}>
           <CardContent className="space-y-4">
             {error && (
-              <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+              <div className="p-3 bg-red-950/90 border border-red-700 rounded-2xl text-red-200 text-sm">
                 {error}
               </div>
             )}

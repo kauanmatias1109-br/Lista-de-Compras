@@ -13,17 +13,24 @@ export function ResetPassword() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [validating, setValidating] = useState(true);
   const { toast } = useToast();
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Check if there's a code in the URL
-    const params = new URLSearchParams(window.location.search);
-    const code = params.get('code');
+    // Parse the hash from the URL - Supabase sends recovery tokens in the hash
+    const hashParams = new URLSearchParams(window.location.hash.substring(1));
+    const accessToken = hashParams.get('access_token');
+    const type = hashParams.get('type');
 
-    if (!code) {
+    if (!accessToken || type !== 'recovery') {
       setError('Link de redefinição inválido ou expirado. Por favor, solicite um novo link.');
+      setValidating(false);
+      return;
     }
+
+    // Token is valid, user can proceed
+    setValidating(false);
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -44,21 +51,25 @@ export function ResetPassword() {
         return;
       }
 
-      // Get the code from URL
-      const params = new URLSearchParams(window.location.search);
-      const code = params.get('code');
+      // Extract the token from the URL hash
+      const hashParams = new URLSearchParams(window.location.hash.substring(1));
+      const accessToken = hashParams.get('access_token');
+      const refreshToken = hashParams.get('refresh_token');
 
-      if (!code) {
-        setError('Link de redefinição inválido.');
+      if (!accessToken) {
+        setError('Link expirado ou inválido. Por favor, solicite um novo link de redefinição.');
         setLoading(false);
         return;
       }
 
-      // Exchange the code for a session
-      const { error: sessionError } = await supabase.auth.exchangeCodeForSession(code);
-      
+      // Create a session with the recovery token
+      const { error: sessionError } = await supabase.auth.setSession({
+        access_token: accessToken,
+        refresh_token: refreshToken || '',
+      });
+
       if (sessionError) {
-        setError('Link expirado ou inválido. Por favor, solicite um novo link de redefinição.');
+        setError('Link expirado. Por favor, solicite um novo link de redefinição.');
         setLoading(false);
         return;
       }
@@ -90,6 +101,27 @@ export function ResetPassword() {
       setLoading(false);
     }
   };
+
+  if (validating) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+        <Card className="w-full max-w-md">
+          <CardHeader className="space-y-1 text-center">
+            <div className="flex justify-center mb-4">
+              <div className="bg-blue-600 p-3 rounded-full">
+                <ShoppingCart className="h-8 w-8 text-white" />
+              </div>
+            </div>
+            <CardTitle className="text-2xl font-bold">Validando Link</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4 text-center">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+            <p className="text-gray-600 text-sm">Aguarde um momento...</p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   if (error && !password) {
     return (
